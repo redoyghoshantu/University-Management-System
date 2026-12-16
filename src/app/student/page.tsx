@@ -7,6 +7,7 @@ import { getCurrentUser, serverGet } from "@/lib/api/server";
 import type { Enrollment } from "@/types";
 import { EnrollmentList } from "@/components/student/enrollment-list";
 
+
 export const metadata: Metadata = { title: "My enrollments" };
 
 export default async function StudentHomePage() {
