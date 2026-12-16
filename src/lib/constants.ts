@@ -1,6 +1,4 @@
-// import type { Role } from "@/types";
-
-import { Role } from "@/types";
+import type { Role } from "@/types";
 
 export const ACCESS_COOKIE = "ums_access";
 export const REFRESH_COOKIE = "ums_refresh";
