@@ -9,7 +9,7 @@ A role-based university portal built with **Next.js 16 (App Router)**, TypeScrip
 
 | | |
 |---|---|
-| Frontend | _add your Vercel URL_ |
+| Frontend | https://university-management-system-eta-plum.vercel.app |
 | Backend API | https://university-management-system-backend-dm3a.onrender.com |
 | API docs | https://redoyghoshantu-2279765.docs.buildwithfern.com/api-reference/university-management-system |
 
@@ -93,9 +93,9 @@ npm run dev                  # http://localhost:3000
 Set these on the backend so Stripe redirects back to this frontend:
 
 ```
-CLIENT_URL=https://<your-frontend>.vercel.app
-CLIENT_SUCCESS_URL=https://<your-frontend>.vercel.app/payment/success
-CLIENT_CANCEL_URL=https://<your-frontend>.vercel.app/payment/cancel
+CLIENT_URL=https://https://university-management-system-eta-plum.vercel.app/.vercel.app
+CLIENT_SUCCESS_URL=https://https://university-management-system-eta-plum.vercel.app/.vercel.app/payment/success
+CLIENT_CANCEL_URL=https://https://university-management-system-eta-plum.vercel.app/.vercel.app/payment/ 
 ```
 
 ## Project structure

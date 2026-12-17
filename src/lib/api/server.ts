@@ -33,9 +33,15 @@ export async function serverGet<T>(path: string, query?: Query): Promise<T> {
   if (res.status === 401) redirect("/api/auth/logout");
   if (res.status === 404) notFound();
 
-  const json = (await res.json().catch(() => null)) as { success?: boolean; message?: string; data?: T } | null;
-  if (!res.ok || json?.success === false) throw new ApiError(json?.message ?? "Request failed", res.status);
-  return json?.data as T;
+  
+  const json = (await res.json().catch(() => null)) as
+  | { success?: boolean; message?: string; data?: T; meta?: unknown }
+  | null;
+if (!res.ok || json?.success === false) throw new ApiError(json?.message ?? "Request failed", res.status);
+
+// Some admin endpoints return { meta, data: [...] } at the top level
+if (json?.meta) return { meta: json.meta, data: json.data } as T;
+return json?.data as T;
 }
 
 export async function getCurrentUser(): Promise<User> {
