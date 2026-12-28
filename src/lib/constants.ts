@@ -34,4 +34,5 @@ export const AUDIT_ACTIONS = [
   "CREATE_EXAM",
   "SAVE_RESULT",
   "GOOGLE_LOGIN",
+  "LOGOUT",
 ];

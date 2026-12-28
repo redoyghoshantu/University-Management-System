@@ -57,7 +57,7 @@ export function EnrollWizard({ semesters, enrolledOfferingIds }: { semesters: Se
 
   if (!ready) return <Skeleton className="h-96 rounded-xl" />;
 
-  const canNext = step === 0 ? !!semesterId : step === 1 ? !!offeringId : false;
+  const canNext = step === 0 ? !!semester?.isActive : step === 1 ? !!offeringId : false;
 
   return (
     <div className="space-y-6">
@@ -81,11 +81,11 @@ export function EnrollWizard({ semesters, enrolledOfferingIds }: { semesters: Se
           <legend className="mb-3 text-sm text-muted-foreground">Which semester are you enrolling for?</legend>
           {semesters.length === 0 && <Card className="sm:col-span-2"><EmptyState title="No semesters available" description="An administrator needs to create a semester first." /></Card>}
           {semesters.map((s) => (
-            <label key={s.id} className={cn("cursor-pointer rounded-xl border bg-card p-4 transition-colors has-[:checked]:border-primary has-[:checked]:ring-2 has-[:checked]:ring-primary/20 hover:bg-secondary/50")}>
-              <input type="radio" name="semester" className="sr-only" checked={semesterId === s.id} onChange={() => setSemester(s.id)} />
+            <label key={s.id} className={cn("rounded-xl border bg-card p-4 transition-colors has-[:checked]:border-primary has-[:checked]:ring-2 has-[:checked]:ring-primary/20", s.isActive ? "cursor-pointer hover:bg-secondary/50" : "opacity-60")}>
+              <input type="radio" name="semester" className="sr-only" disabled={!s.isActive} checked={semesterId === s.id} onChange={() => setSemester(s.id)} />
               <span className="flex items-center justify-between gap-2">
                 <span className="font-serif text-lg font-semibold">{s.name}</span>
-                {s.isActive && <Badge variant="success">Open</Badge>}
+                <Badge variant={s.isActive ? "success" : "secondary"}>{s.isActive ? "Open" : "Closed"}</Badge>
               </span>
               <span className="mt-1 block text-xs text-muted-foreground">
                 {formatDate(s.startDate)} → {formatDate(s.endDate)}

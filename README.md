@@ -93,9 +93,9 @@ npm run dev                  # http://localhost:3000
 Set these on the backend so Stripe redirects back to this frontend:
 
 ```
-CLIENT_URL=https://https://university-management-system-eta-plum.vercel.app/.vercel.app
-CLIENT_SUCCESS_URL=https://https://university-management-system-eta-plum.vercel.app/.vercel.app/payment/success
-CLIENT_CANCEL_URL=https://https://university-management-system-eta-plum.vercel.app/.vercel.app/payment/ 
+CLIENT_URL=https://university-management-system-eta-plum.vercel.app
+CLIENT_SUCCESS_URL=https://university-management-system-eta-plum.vercel.app/payment/success
+CLIENT_CANCEL_URL=https://university-management-system-eta-plum.vercel.app/payment/cancel
 ```
 
 ## Project structure
