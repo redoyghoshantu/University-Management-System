@@ -62,9 +62,11 @@ export function LoginForm() {
   return (
     <div className="space-y-6">
       <div className="space-y-1 text-center">
-        <h1 className="text-3xl font-semibold">Welcome back 👋</h1>
+        <h1 className="text-3xl font-semibold">Welcome back</h1>
         <p className="text-sm text-muted-foreground">Login to your account</p>
+        
         {reason === "expired" && <p className="text-xs text-warning">Your session expired — please sign in again.</p>}
+                {reason === "google" && <p role="alert" className="text-xs text-destructive">Google login failed. Please try again.</p>}
       </div>
 
       <form onSubmit={handleSubmit(signIn)} className="grid gap-4" noValidate>
@@ -88,6 +90,10 @@ export function LoginForm() {
       <div className="flex items-center gap-3 text-xs text-muted-foreground">
         <span className="h-px flex-1 bg-border" /> OR <span className="h-px flex-1 bg-border" />
       </div>
+
+        <Button asChild variant="outline" className="w-full">
+        <a href="/api/auth/google">Continue with Google</a>
+      </Button>
 
       <DemoLogin onLogin={demo} pendingRole={pendingRole} disabled={busy} />
 
