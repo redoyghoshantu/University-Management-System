@@ -1,8 +1,8 @@
-import { NextRequest, NextResponse } from "next/server";
 import { backendRequest } from "@/lib/backend";
 import { ROLE_HOME } from "@/lib/constants";
 import { setSessionCookies } from "@/lib/session";
-import type { Role } from "@/types";
+import { Role } from "@/types";
+import { NextRequest, NextResponse } from "next/server";
 
 interface GoogleLoginResponse {
   data?: { accessToken: string; refreshToken: string; user: { role: Role } };

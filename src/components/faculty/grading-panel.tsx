@@ -85,8 +85,17 @@ function GradeRow({ entry, exam, offeringId }: { entry: RosterEntry; exam: Exam;
   const qc = useQueryClient();
   const key = ["roster", offeringId] as const;
   const saved = entry.results.find((r) => r.examId === exam.id);
-  const [value, setValue] = useState(saved ? String(saved.marksObtained) : "");
-  const [error, setError] = useState<string>();
+  const formId = `marks-${exam.id}-${entry.id}`;
+
+  const marksSchema = z.object({
+    marks: z.number({ error: "Enter marks" }).min(0, "Marks cannot be negative").max(exam.totalMarks, `At most ${exam.totalMarks}`),
+  });
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isDirty },
+  } = useForm<z.infer<typeof marksSchema>>({ resolver: zodResolver(marksSchema), defaultValues: { marks: saved?.marksObtained } });
 
   // Optimistic: marks and grade update in the table immediately; rolled back if the API rejects them.
   const save = useMutation({
@@ -104,19 +113,12 @@ function GradeRow({ entry, exam, offeringId }: { entry: RosterEntry; exam: Exam;
       return { previous };
     },
     onError: (_e, _v, ctx) => qc.setQueryData(key, ctx?.previous),
-    onSuccess: () => toast.success(`Saved marks for ${entry.student.name}`),
+    onSuccess: (_data, marks) => {
+      reset({ marks });
+      toast.success(`Saved marks for ${entry.student.name}`);
+    },
     onSettled: () => void qc.invalidateQueries({ queryKey: key }),
   });
-
-  function submit() {
-    const n = Number(value);
-    if (value.trim() === "" || Number.isNaN(n)) return setError("Enter marks");
-    if (n < 0 || n > exam.totalMarks) return setError(`0 – ${exam.totalMarks}`);
-    setError(undefined);
-    save.mutate(n);
-  }
-
-  const dirty = !saved || String(saved.marksObtained) !== value;
 
   return (
     <tr className="border-b last:border-0">
@@ -128,21 +130,19 @@ function GradeRow({ entry, exam, offeringId }: { entry: RosterEntry; exam: Exam;
         <div className="flex items-center gap-2">
           <Input
             type="number"
+            step="any"
             inputMode="decimal"
-            min={0}
-            max={exam.totalMarks}
-            value={value}
+            form={formId}
             aria-label={`Marks for ${entry.student.name}`}
-            aria-invalid={!!error}
-            onChange={(e) => setValue(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && submit()}
-            className={cn("h-9 w-24", error && "border-destructive")}
+            aria-invalid={!!errors.marks}
+            className={cn("h-9 w-24", errors.marks && "border-destructive")}
+            {...register("marks", { valueAsNumber: true })}
           />
           <span className="text-xs text-muted-foreground">/ {exam.totalMarks}</span>
         </div>
-        {error && (
+        {errors.marks && (
           <p role="alert" className="mt-1 text-xs text-destructive">
-            {error}
+            {errors.marks.message}
           </p>
         )}
       </td>
@@ -150,9 +150,11 @@ function GradeRow({ entry, exam, offeringId }: { entry: RosterEntry; exam: Exam;
         <Badge variant={gradeVariant(saved?.grade)}>{saved?.grade ?? "—"}</Badge>
       </td>
       <td className="px-4 py-3 text-right">
-        <Button size="sm" variant={dirty ? "default" : "outline"} loading={save.isPending} disabled={!dirty && !!saved} onClick={submit}>
-          <Save /> Save
-        </Button>
+        <form id={formId} onSubmit={handleSubmit((v) => save.mutate(v.marks))} noValidate>
+          <Button type="submit" size="sm" variant={isDirty || !saved ? "default" : "outline"} loading={save.isPending} disabled={!isDirty && !!saved}>
+            <Save /> Save
+          </Button>
+        </form>
       </td>
     </tr>
   );
